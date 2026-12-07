@@ -129,11 +129,15 @@ function drawRoom(ctx, state, view, t) {
 function drawHotspots(ctx, state, view, t) {
   for (const h of HOTSPOTS) {
     const hovered = view.hover && view.hover.id === h.id;
-    const pulse = 3 + 2 * Math.sin(t * 2 + h.x);
+    const pulse = 2 + 1.5 * Math.sin(t * 2 + h.x);
+    // the ring is a hint, not the picture: a small ring at 0.62x
+    // the hotspot radius, so the characters own the frame and the
+    // circles stop swallowing Mara.
+    const rr2 = h.r * 0.62 + pulse;
     ctx.save();
-    ctx.strokeStyle = hovered ? "#ffe9a8" : "rgba(255,215,106,0.85)";
-    ctx.lineWidth = hovered ? 4 : 2.5;
-    circle(ctx, h.x, h.y, h.r + pulse);
+    ctx.strokeStyle = hovered ? "#ffe9a8" : "rgba(255,215,106,0.55)";
+    ctx.lineWidth = hovered ? 3 : 2;
+    circle(ctx, h.x, h.y, rr2);
     ctx.stroke();
     // label pill under the ring
     const label = `${h.verb} — ${h.label}`;
@@ -275,8 +279,12 @@ function drawDialogue(ctx, state, view, t) {
   wrapText(ctx, d.text, 24, top + 62, maxW, 22, "16px Georgia, serif", "#e8dcc0");
   if (who) {
     drawPortrait(ctx, who, 1128, top + 6, 128, 128, t);
+    // the hint sits LEFT of the portrait, never on top of it:
+    // the old spot at x=1256 printed over Bram's beard.
+    text(ctx, "click to go on", 1116, top + 132, "italic 12px Georgia, serif", "rgba(232,220,192,0.55)", "right");
+  } else {
+    text(ctx, "click to go on", 1256, top + 132, "italic 12px Georgia, serif", "rgba(232,220,192,0.55)", "right");
   }
-  text(ctx, "click to go on", 1256, top + 132, "italic 12px Georgia, serif", "rgba(232,220,192,0.55)", "right");
 }
 
 // ---- the priced decision ---------------------------------------
@@ -392,13 +400,17 @@ function drawDawn(ctx, state, t) {
   }
   ctx.globalAlpha = 1;
   for (let i = 0; i < boats; i += 1) {
-    const bx = 130 + i * ((1280 - 260) / Math.max(boats - 1, 1));
+    // the open water between the two keepers is x 230..1070:
+    // the boats sail there, all countable, none behind a keeper.
+    const bx = 280 + i * (740 / Math.max(boats - 1, 1));
     drawBoat(ctx, bx, 600 + (i % 2) * 40, 2.2);
   }
-  // the two keepers on the pier, watching them go
+  // the two keepers on the pier, watching them go — at the far
+  // edges of the frame, so all seven boats sail in the open water
+  // between them and the count on the frame is countable.
   drawFloor(ctx, rng, 0, 740, GAME.width, 60, 640);
-  drawMara(ctx, 300, 800, 0.9, { facing: 1, lantern: false, t });
-  drawBram(ctx, 980, 800, 0.85, { facing: -1, t });
+  drawMara(ctx, 150, 800, 0.9, { facing: 1, lantern: false, t });
+  drawBram(ctx, 1130, 800, 0.85, { facing: -1, t });
   text(ctx, "Press R to keep again — the tide always comes back.", 640, 782, "italic 14px Georgia, serif", "#e8dcc0", "center");
 }
 

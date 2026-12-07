@@ -30,13 +30,15 @@ export function applyShot(state, name, seed) {
   }
   if (name === "mid") {
     // One LIGHT banked, Anna burned, Tom in hand: the lamp is lit
-    // and Bram remembers Anna.
+    // and Bram remembers Anna. Tom is IN HER HAND, so he is NOT
+    // on the shelf: jarsLeft is ["ella"] only, or the ledger
+    // counts four names for three jars (L-KK-36).
     s.minutesLeft = 29;
     s.verseKnown = true;
     s.lampPrimed = true;
     s.oilBurned = true;
     s.burned = ["anna"];
-    s.jarsLeft = ["tom", "ella"];
+    s.jarsLeft = ["ella"];
     s.carriedJar = "tom";
     s.light = 1;
     s.talked = 2;

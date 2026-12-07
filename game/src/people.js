@@ -100,22 +100,38 @@ export function drawMara(ctx, x, floorY, scale, opts = {}) {
   ctx.closePath();
   ctx.fill();
 
-  // the yellow oilskin scarf, streaming behind her in the wind
+  // the yellow oilskin scarf, streaming behind her in the wind:
+  // a wavy ribbon, not a flat blade — the top and bottom edges
+  // wave out of phase, with fold lines across it, so it reads
+  // as cloth in the storm.
   ctx.fillStyle = "#f2c230";
   ctx.beginPath();
   ctx.moveTo(8, -306);
-  ctx.quadraticCurveTo(70, -322 + flutter, 128, -300 + flutter * 1.6);
-  ctx.quadraticCurveTo(96, -288 + flutter, 60, -288);
-  ctx.quadraticCurveTo(30, -292, 8, -296);
+  ctx.quadraticCurveTo(44, -320 + flutter, 78, -308 + flutter * 0.8);
+  ctx.quadraticCurveTo(104, -300 + flutter * 1.4, 130, -304 + flutter * 1.6);
+  ctx.quadraticCurveTo(112, -292 + flutter, 84, -292 + flutter * 0.6);
+  ctx.quadraticCurveTo(52, -296 + flutter * 0.4, 26, -290);
+  ctx.quadraticCurveTo(14, -292, 8, -296);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = "#d8a93c";
   ctx.beginPath();
-  ctx.moveTo(8, -306);
-  ctx.quadraticCurveTo(70, -322 + flutter, 128, -300 + flutter * 1.6);
-  ctx.quadraticCurveTo(100, -306 + flutter, 60, -300);
+  ctx.moveTo(8, -300);
+  ctx.quadraticCurveTo(52, -296 + flutter * 0.4, 84, -292 + flutter * 0.6);
+  ctx.quadraticCurveTo(112, -292 + flutter, 130, -304 + flutter * 1.6);
+  ctx.quadraticCurveTo(104, -296 + flutter, 78, -296 + flutter * 0.5);
+  ctx.quadraticCurveTo(44, -296, 8, -294);
   ctx.closePath();
   ctx.fill();
+  // fold lines across the scarf
+  ctx.strokeStyle = "rgba(180,130,20,0.7)";
+  ctx.lineWidth = 2;
+  for (const [fx, fy] of [[44, -306], [78, -300], [104, -298]]) {
+    ctx.beginPath();
+    ctx.moveTo(fx, fy - 5);
+    ctx.lineTo(fx + 3, fy + 7);
+    ctx.stroke();
+  }
   // scarf knot
   ctx.fillStyle = "#e8b93a";
   circle(ctx, 4, -302, 9);
@@ -134,8 +150,9 @@ export function drawMara(ctx, x, floorY, scale, opts = {}) {
   circle(ctx, -80, -230, 8);
   ctx.fill();
   // the storm lantern, hanging from her hand — lit at night,
-  // dark and cold at dawn, when its work is done
-  drawLantern(ctx, -84, -196, t, lantern);
+  // dark and cold at dawn, when its work is done. It is HUGE:
+  // the keeper's lantern is a prop the eye can find anywhere.
+  drawLantern(ctx, -84, -196, t, lantern, 1.5);
   // right arm, down at her side
   ctx.strokeStyle = "#8e2a1e";
   ctx.lineWidth = 14;
@@ -186,34 +203,44 @@ function drawMaraHead(ctx, t) {
   ctx.beginPath();
   ctx.ellipse(6, -314, 5, 2.2, 0, 0, Math.PI * 2);
   ctx.fill();
-  // LARGE eyes: white, dark iris, glint — the focal point
+  // eyes: ALMOND, wider than tall, with an upper lid —
+  // determined, not surprised. At figure scale the old tall eyes
+  // read as goggles.
   ctx.fillStyle = "#fff8ea";
   ctx.beginPath();
-  ctx.ellipse(-12, -322, 6.5, 8, 0, 0, Math.PI * 2);
+  ctx.ellipse(-12, -322, 5.5, 3.2, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(7, -322, 5.5, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(7, -322, 5, 3, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#241610";
-  circle(ctx, -13, -322, 3.4);
+  circle(ctx, -13, -322, 2.6);
   ctx.fill();
-  circle(ctx, 6, -322, 3);
+  circle(ctx, 6, -322, 2.4);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  circle(ctx, -14.5, -324.5, 1.4);
+  circle(ctx, -14.2, -323.4, 1);
   ctx.fill();
-  circle(ctx, 4.5, -324.5, 1.2);
+  circle(ctx, 4.8, -323.4, 0.9);
   ctx.fill();
-  // brows, angled down toward the nose: determined, tired, grim
-  ctx.strokeStyle = "#2a1a12";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#241610";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(-19, -334);
-  ctx.lineTo(-6, -330);
+  ctx.arc(-12, -322, 6, Math.PI * 1.1, Math.PI * 1.9);
   ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(1, -331);
-  ctx.lineTo(13, -334);
+  ctx.arc(7, -322, 5.5, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+  // brows: thin, short, nearly straight — determined, not angry
+  ctx.strokeStyle = "#2a1a12";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-18, -330);
+  ctx.lineTo(-7, -328.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(2, -328.5);
+  ctx.lineTo(12, -330);
   ctx.stroke();
   // nose and a grim, set mouth
   ctx.strokeStyle = "rgba(150,100,60,0.8)";
@@ -231,10 +258,12 @@ function drawMaraHead(ctx, t) {
 }
 
 // A brass storm lantern, lit: frame, glowing core, warm pool.
-// Unlit, it is cold brass and dark glass.
-export function drawLantern(ctx, x, y, t, lit = true) {
+// Unlit, it is cold brass and dark glass. scale makes it the
+// huge storm lantern the keeper carries, not a speck in her hand.
+export function drawLantern(ctx, x, y, t, lit = true, scale = 1) {
   ctx.save();
   ctx.translate(x, y);
+  ctx.scale(scale, scale);
   const flick = lit ? 0.85 + 0.15 * Math.sin(t * 3.1) : 0;
   if (lit) glow(ctx, 0, 10, 60, "#ffd76a", 0.4 * flick);
   ctx.fillStyle = PAL.brassDark;
@@ -296,57 +325,74 @@ export function drawMaraFace(ctx, x, y, w, h, t = 0) {
   ctx.beginPath();
   ctx.ellipse(50, 58, 28, 36, 0, 0, Math.PI * 2);
   ctx.fill();
-  // warm gold on the lamp side, cold blue on the storm side
-  ctx.fillStyle = "rgba(255,214,106,0.32)";
+  // one skin, one light: a soft linear gradient across the face,
+  // warm gold on the lamp side fading to a warm dark shadow on
+  // the storm side. NO hard half-ellipse edges — a hard seam
+  // down the middle of the face reads as a mask.
+  ctx.save();
   ctx.beginPath();
-  ctx.ellipse(36, 58, 16, 34, 0, Math.PI * 0.35, Math.PI * 1.65);
+  ctx.ellipse(50, 58, 28, 36, 0, 0, Math.PI * 2);
+  ctx.clip();
+  const lg = ctx.createLinearGradient(22, 0, 78, 0);
+  lg.addColorStop(0, "rgba(255,214,106,0.30)");
+  lg.addColorStop(0.45, "rgba(255,214,106,0)");
+  lg.addColorStop(1, "rgba(60,30,15,0.32)");
+  ctx.fillStyle = lg;
+  ctx.fillRect(22, 22, 56, 72);
+  ctx.restore();
+  // tired shadows: soft and small, or they read as brown patches
+  // pasted on her cheeks.
+  ctx.fillStyle = "rgba(150,100,60,0.30)";
+  ctx.beginPath();
+  ctx.ellipse(38, 66, 6, 2, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "rgba(40,70,140,0.25)";
   ctx.beginPath();
-  ctx.ellipse(66, 58, 15, 33, 0, -Math.PI * 0.65, Math.PI * 0.65);
-  ctx.fill();
-  // tired shadows, then the LARGE eyes
-  ctx.fillStyle = "rgba(150,100,60,0.55)";
-  ctx.beginPath();
-  ctx.ellipse(38, 66, 8, 3, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(63, 66, 7, 2.8, 0, 0, Math.PI * 2);
+  ctx.ellipse(63, 66, 5.5, 1.8, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#fff8ea";
   ctx.beginPath();
-  ctx.ellipse(38, 57, 8.5, 10.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(38, 57, 6, 3.6, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(63, 57, 7.5, 9.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(63, 57, 5.5, 3.4, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#241610";
-  circle(ctx, 37, 57, 4.4);
+  circle(ctx, 37, 57, 3);
   ctx.fill();
-  circle(ctx, 62, 57, 4);
+  circle(ctx, 62, 57, 2.8);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  circle(ctx, 35.4, 54.6, 1.8);
+  circle(ctx, 35.8, 55.8, 1.2);
   ctx.fill();
-  circle(ctx, 60.4, 54.6, 1.6);
+  circle(ctx, 60.8, 55.8, 1.1);
   ctx.fill();
-  // brows angled down: determined, tired, grim
+  // upper lids, heavy: a dark line over the top of each eye
   ctx.strokeStyle = "#241610";
-  ctx.lineWidth = 3.4;
-  ctx.beginPath();
-  ctx.moveTo(28, 42);
-  ctx.lineTo(45, 46.5);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(55, 46.5);
-  ctx.lineTo(72, 42);
-  ctx.stroke();
-  // nose shadow, grim mouth
-  ctx.strokeStyle = "rgba(150,100,60,0.85)";
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(48, 62);
-  ctx.lineTo(45, 74);
+  ctx.arc(38, 57, 6.5, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(63, 57, 6, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+  // brows: thin, short, nearly straight, close above the eyes —
+  // determined, not furious. Thick long bars read as anger.
+  ctx.strokeStyle = "#241610";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(32, 48);
+  ctx.lineTo(45, 50);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(55, 50);
+  ctx.lineTo(68, 48);
+  ctx.stroke();
+  // nose shadow, short and light — a scratch mark, not a line
+  ctx.strokeStyle = "rgba(150,100,60,0.6)";
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(48, 64);
+  ctx.lineTo(46, 72);
   ctx.stroke();
   ctx.strokeStyle = "#7a3a28";
   ctx.lineWidth = 2.6;
@@ -354,17 +400,21 @@ export function drawMaraFace(ctx, x, y, w, h, t = 0) {
   ctx.moveTo(40, 84);
   ctx.lineTo(60, 84);
   ctx.stroke();
-  // loose strand across her cheek, red collar, one brass button
+  // loose strand across her cheek
   ctx.strokeStyle = "#241610";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(76, 30);
   ctx.quadraticCurveTo(84, 55 + Math.sin(t * 2) * 3, 76, 82);
   ctx.stroke();
-  ctx.fillStyle = "#a83226";
+  // the yellow oilskin scarf at her throat, not a red bar: a
+  // folded band with a knot, the color the eye remembers her by
+  ctx.fillStyle = "#f2c230";
   ctx.fillRect(0, 102, 100, 18);
-  ctx.fillStyle = PAL.brassLight;
-  circle(ctx, 50, 111, 4);
+  ctx.fillStyle = "#d8a93c";
+  ctx.fillRect(0, 112, 100, 4);
+  ctx.fillStyle = "#e8b93a";
+  circle(ctx, 50, 111, 7);
   ctx.fill();
   ctx.restore();
 }
@@ -498,21 +548,29 @@ function drawBramHead(ctx, t) {
   ctx.stroke();
   ctx.fillStyle = "#fff8ea";
   ctx.beginPath();
-  ctx.ellipse(-10, -270, 5, 6, 0, 0, Math.PI * 2);
+  ctx.ellipse(-10, -270, 5, 3.2, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(10, -270, 5, 6, 0, 0, Math.PI * 2);
+  ctx.ellipse(10, -270, 5, 3.2, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#241610";
-  circle(ctx, -10, -270, 2.8);
+  circle(ctx, -10, -270, 2.6);
   ctx.fill();
-  circle(ctx, 10, -270, 2.8);
+  circle(ctx, 10, -270, 2.6);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  circle(ctx, -11, -272, 1.1);
+  circle(ctx, -11, -271.4, 1);
   ctx.fill();
-  circle(ctx, 9, -272, 1.1);
+  circle(ctx, 9, -271.4, 1);
   ctx.fill();
+  ctx.strokeStyle = "#241610";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(-10, -270, 5.5, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(10, -270, 5.5, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
   // bags under the eyes: forty years of night watches
   ctx.strokeStyle = "rgba(140,90,50,0.55)";
   ctx.lineWidth = 1.6;
@@ -601,21 +659,29 @@ export function drawBramFace(ctx, x, y, w, h, t = 0) {
   ctx.stroke();
   ctx.fillStyle = "#fff8ea";
   ctx.beginPath();
-  ctx.ellipse(38, 54, 6.5, 8, 0, 0, Math.PI * 2);
+  ctx.ellipse(38, 54, 6, 4.2, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(62, 54, 6.5, 8, 0, 0, Math.PI * 2);
+  ctx.ellipse(62, 54, 6, 4.2, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#241610";
-  circle(ctx, 38, 54, 3.4);
+  circle(ctx, 38, 54, 3.2);
   ctx.fill();
-  circle(ctx, 62, 54, 3.4);
+  circle(ctx, 62, 54, 3.2);
   ctx.fill();
   ctx.fillStyle = "#ffffff";
-  circle(ctx, 36.6, 51.8, 1.4);
+  circle(ctx, 36.8, 52.6, 1.2);
   ctx.fill();
-  circle(ctx, 60.6, 51.8, 1.4);
+  circle(ctx, 60.8, 52.6, 1.2);
   ctx.fill();
+  ctx.strokeStyle = "#241610";
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.arc(38, 54, 6.5, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(62, 54, 6.5, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
   ctx.strokeStyle = "rgba(140,90,50,0.55)";
   ctx.lineWidth = 1.6;
   ctx.beginPath();

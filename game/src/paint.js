@@ -370,18 +370,20 @@ export function drawJarsShelf(ctx, state, x, y, w) {
   const ids = ["anna", "tom", "ella"];
   ids.forEach((id, i) => {
     const jx = x + 34 + i * ((w - 68) / 2);
-    const present = state.jarsLeft.includes(id) || state.carriedJar === id;
+    // the shelf shows only the jars still ON it: a carried jar
+    // leaves its hook empty (gold — she is holding it), a burned
+    // jar leaves a grey hook. A jar must never appear twice.
+    const present = state.jarsLeft.includes(id);
     if (!present) {
-      // empty hook where a burned name used to hang
-      ctx.strokeStyle = "rgba(200,180,120,0.5)";
-      ctx.lineWidth = 2;
+      const held = state.carriedJar === id;
+      ctx.strokeStyle = held ? "rgba(255,215,106,0.9)" : "rgba(200,180,120,0.5)";
+      ctx.lineWidth = held ? 3 : 2;
       ctx.beginPath();
       ctx.arc(jx, y + 96, 7, 0, Math.PI * 2);
       ctx.stroke();
       return;
     }
-    const carried = state.carriedJar === id;
-    ctx.globalAlpha = carried ? 0.45 : 1;
+    ctx.globalAlpha = 1;
     // glass jar
     ctx.fillStyle = "#7fb2d9";
     rr(ctx, jx - 26, y + 40, 52, 74, 10);
@@ -395,12 +397,12 @@ export function drawJarsShelf(ctx, state, x, y, w) {
     ctx.font = "700 13px Verdana, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(id.toUpperCase(), jx, y + 82);
-    ctx.globalAlpha = 1;
   });
   ctx.fillStyle = PAL.cream;
   ctx.font = "700 12px Verdana, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("MEMORY JARS — EACH BURNS FOR 1 LIGHT", x + w / 2, y + 152);
+  // short enough to fit inside the frame at this shelf position
+  ctx.fillText("EACH BURNS FOR 1 LIGHT", x + w / 2, y + 152);
   ctx.restore();
 }
 
