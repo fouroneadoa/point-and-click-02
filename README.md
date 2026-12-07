@@ -1,8 +1,8 @@
 # The Lighthouse That Ate the Tide — v3
 
-[![make.fun](https://make.fun/c/best-point-and-click-game-20261206-2000/badge.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![rank](https://make.fun/c/best-point-and-click-game-20261206-2000/badge/fouroneadoa/point-and-click-02/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![reward](https://make.fun/c/best-point-and-click-game-20261206-2000/badge/fouroneadoa/point-and-click-02/reward.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![make.fun](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/fouroneadoa/point-and-click-02/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/fouroneadoa/point-and-click-02/reward.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
 
 A point-and-click game for [make.fun's best point and click game bounty](https://make.fun/c/best-point-and-click-game-20261206-2000).
 
