@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Lighthouse That Ate the Tide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0e1a; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas {
+    display: block;
+    width: min(1280px, 100vw);
+    height: auto;
+    image-rendering: auto;
+    background: #141b33;
+    cursor: default;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800" aria-label="The Lighthouse That Ate the Tide — a point and click game"></canvas>
+<noscript><p style="color:#e8dcc0;font-family:sans-serif">This game needs JavaScript.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
